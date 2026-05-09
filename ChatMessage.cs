@@ -13,7 +13,7 @@ public struct ChatMessage : INetMessage, IPacketSerializable
     public NetTransferMode Mode => NetTransferMode.Reliable;
 
     public LogLevel LogLevel => LogLevel.Info;
-
+    public bool ShouldBuffer => false;
     public void Serialize(PacketWriter writer)
     {
         writer.WriteString(text ?? string.Empty);
